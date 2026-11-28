@@ -23,6 +23,11 @@ iframe{display:block;width:390px;height:845px;border:0;margin:0}
   f.addEventListener('load', function(){
     var run = function(){
       var w = f.contentWindow, d = f.contentDocument;
+      try {
+        var st = d.createElement('style');
+        st.textContent = '::-webkit-scrollbar{width:0!important;height:0!important}html,body{scrollbar-width:none!important;-ms-overflow-style:none!important}';
+        d.head.appendChild(st);
+      } catch (e) {}
       if (open && !opened) {
         opened = true;
         var b = d.getElementById('openBtn');

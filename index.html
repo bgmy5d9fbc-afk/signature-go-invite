@@ -135,7 +135,7 @@ section{padding:0 20px}
   border-radius:12px 12px 0 0;
 }
 .env-seal{
-  position:absolute;left:50%;top:51%;z-index:5;
+  position:absolute;left:50%;top:51%;z-index:7;
   width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
   background:
@@ -143,6 +143,22 @@ section{padding:0 20px}
   box-shadow:0 4px 10px rgba(120,70,20,.28), inset 0 0 0 3px rgba(255,250,235,.42), inset 0 -3px 7px rgba(130,88,20,.28);
   transition:transform .5s cubic-bezier(.3,.9,.3,1), opacity .45s ease;
 }
+.env-stamp{
+  position:absolute;left:7%;bottom:8%;z-index:4;
+  width:44px;height:32px;border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(155deg,#FFFDF9,#F8EDD8);
+  border:1px dashed rgba(197,155,56,.8);
+  transform:rotate(-5deg);
+  box-shadow:0 1px 3px rgba(92,16,12,.18);
+  font-family:var(--display);font-size:9px;letter-spacing:.04em;color:var(--red);
+}
+.env-frame{
+  position:absolute;inset:8px;z-index:6;pointer-events:none;
+  border:1px solid rgba(231,203,126,.45);border-radius:8px;
+  transition:opacity .35s ease;
+}
+.envelope.open .env-frame{opacity:0}
 .env-seal span{
   font-family:var(--display);font-size:23px;line-height:1;color:#FFFBEE;
   text-shadow:0 1px 1px rgba(120,80,10,.5);transform:translateY(1px);
@@ -446,7 +462,9 @@ section{padding:0 20px}
         </div>
       </div>
       <div class="env-front"></div>
+      <div class="env-stamp" aria-hidden="true">01.09</div>
       <div class="env-flap"></div>
+      <div class="env-frame" aria-hidden="true"></div>
       <div class="env-seal" aria-hidden="true"><span>S</span></div>
     </button>
     <p class="env-hint">봉투를 눌러 초대장을 열어보세요</p>
