@@ -75,12 +75,14 @@ section{padding:0 26px}
 .hero .tag{
   margin:12px 0 0;font-size:12.5px;font-weight:300;letter-spacing:.06em;color:var(--muted);
 }
-.hero .hr{width:1px;height:44px;background:linear-gradient(180deg,var(--line),rgba(232,236,241,0));margin:30px 0}
+.hero .orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:30px 0 26px}
+.hero .orn i{display:block;width:30px;height:1px;background:var(--line)}
+.hero .orn b{display:block;width:3px;height:3px;border-radius:50%;background:#C9D3DE}
 .hero .date{
-  font-family:var(--latin);font-size:13px;font-weight:400;letter-spacing:.26em;color:var(--ink-soft);
+  font-family:var(--latin);font-size:19px;font-weight:300;letter-spacing:.16em;color:var(--ink);
   font-variant-numeric:tabular-nums;
 }
-.hero .time{margin-top:8px;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.hero .time{margin-top:11px;font-family:var(--latin);font-size:9.5px;font-weight:400;letter-spacing:.26em;color:var(--muted)}
 .hero .place{
   margin-top:22px;font-size:12.5px;font-weight:400;letter-spacing:.05em;color:var(--ink-soft);
 }
@@ -184,7 +186,7 @@ section{padding:0 26px}
 
 .tt{margin-top:10px}
 .tt-row{
-  display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:baseline;
+  display:grid;grid-template-columns:46px 1fr auto;gap:11px;align-items:baseline;
   padding:14px 0;border-bottom:1px solid var(--line-soft);
 }
 .tt-row:last-child{border-bottom:none;padding-bottom:2px}
@@ -268,9 +270,9 @@ section{padding:0 26px}
       <div class="inv">Invitation</div>
       <h1>시그니처 고</h1>
       <p class="tag">스물아홉 명의 연말 파티</p>
-      <div class="hr"></div>
-      <div class="date">2027. 01. 09&nbsp;&nbsp;SAT</div>
-      <div class="time">PM 6:00</div>
+      <div class="orn"><i></i><b></b><i></i></div>
+      <div class="date">2027. 01. 09</div>
+      <div class="time">Saturday · PM 6:00</div>
       <p class="place">신림 공간햅삐 파티룸<small>서울 관악구 남부순환로 1678 · 지하 1층</small></p>
       <div class="scroll">Scroll</div>
     </div>
@@ -522,7 +524,7 @@ section{padding:0 26px}
         vx: rnd(-.12, .12),
         sway: rnd(.004, .012),
         ph: Math.random() * Math.PI * 2,
-        a: depth < .55 ? rnd(.20, .42) : rnd(.34, .68)
+        a: depth < .55 ? rnd(.22, .46) : rnd(.38, .72)
       });
     }
     // a few soft, out-of-focus flakes
@@ -535,7 +537,7 @@ section{padding:0 26px}
         vx: rnd(-.06, .06),
         sway: rnd(.002, .006),
         ph: Math.random() * Math.PI * 2,
-        a: rnd(.05, .10),
+        a: rnd(.06, .12),
         soft: true
       });
     }
@@ -560,9 +562,9 @@ section{padding:0 26px}
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
       } else {
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
-        ctx.shadowColor = 'rgba(140,165,195,.55)';
-        ctx.shadowBlur = 3;
+        ctx.fillStyle = 'rgba(158,180,206,' + f.a + ')';
+        ctx.shadowColor = 'rgba(190,208,228,.9)';
+        ctx.shadowBlur = 2.5;
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
         ctx.shadowBlur = 0;
