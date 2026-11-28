@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex,nofollow">
+<title>capture</title>
+<style>
+html,body{margin:0;padding:0;background:#E8E2D6}
+iframe{display:block;width:390px;height:845px;border:0;margin:0}
+</style>
+</head>
+<body>
+<iframe id="f" title="capture"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var p = q.get('p') || 'index.html';
+  var s = parseInt(q.get('s') || '0', 10) || 0;
+  var open = q.get('open') === '1';
+  var f = document.getElementById('f');
+  var opened = false;
+  f.addEventListener('load', function(){
+    var run = function(){
+      var w = f.contentWindow, d = f.contentDocument;
+      if (open && !opened) {
+        opened = true;
+        var b = d.getElementById('openBtn');
+        if (b) b.click();
+        setTimeout(function(){ scroll(w, s); }, 1500);
+        return;
+      }
+      scroll(w, s);
+    };
+    try { run(); } catch (e) { setTimeout(run, 300); }
+    setTimeout(function(){ try { scroll(f.contentWindow, s); } catch (e) {} }, 2200);
+  });
+  function scroll(w, y){ try { w.scrollTo(0, y); } catch (e) {} }
+  f.src = p;
+})();
+</script>
+</body>
+</html>
