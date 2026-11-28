@@ -556,18 +556,18 @@ section{padding:0 26px}
 
       if (f.soft){
         var g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
-        g.addColorStop(0, 'rgba(160,180,205,' + f.a + ')');
-        g.addColorStop(1, 'rgba(160,180,205,0)');
+        g.addColorStop(0, 'rgba(155,178,205,' + f.a + ')');
+        g.addColorStop(1, 'rgba(155,178,205,0)');
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
       } else {
-        ctx.beginPath();
-        ctx.fillStyle = 'rgba(158,180,206,' + f.a + ')';
-        ctx.shadowColor = 'rgba(190,208,228,.9)';
-        ctx.shadowBlur = 2.5;
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
+        var r = f.r * 2.6;
+        var g2 = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
+        g2.addColorStop(0, 'rgba(148,172,202,' + (f.a * 1.05) + ')');
+        g2.addColorStop(.45, 'rgba(158,181,209,' + (f.a * .55) + ')');
+        g2.addColorStop(1, 'rgba(170,192,216,0)');
+        ctx.fillStyle = g2;
+        ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, Math.PI * 2); ctx.fill();
       }
     }
     requestAnimationFrame(draw);

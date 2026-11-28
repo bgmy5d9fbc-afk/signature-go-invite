@@ -14,7 +14,13 @@ var p = new URLSearchParams(location.search);
 var f = document.getElementById('f');
 f.src = './' + (p.get('p') || 'preview-a.html') + '?v=' + Date.now();
 f.onload = function(){
-  var w = f.contentWindow;
+  var w = f.contentWindow, d = f.contentDocument;
+  try{
+    var st = d.createElement('style');
+    st.textContent = 'html{scrollbar-width:none!important}::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}';
+    d.head.appendChild(st);
+    d.documentElement.style.scrollbarWidth = 'none';
+  }catch(e){}
   var s = parseInt(p.get('s') || '0', 10);
   setTimeout(function(){
     w.scrollTo(0, s);
